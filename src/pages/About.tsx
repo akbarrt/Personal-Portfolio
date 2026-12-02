@@ -52,7 +52,7 @@ export function About() {
         </Section>
       ) : null}
 
-      <Section id="contact" title="Contact">
+      <Section id="contact" title="Contact" className="scroll-mt-24 sm:scroll-mt-32">
         <ContactForm />
       </Section>
     </>

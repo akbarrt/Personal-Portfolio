@@ -1,19 +1,22 @@
 import type { Project } from "@/types";
-import { TagList } from "@/components/ui/Tag";
 
 type ProjectCardProps = {
   project: Project;
-  index: number;
+  headingLevel?: "h2" | "h3";
 };
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
-  return (
-    <article className="grid gap-4 border-b border-line py-10 sm:grid-cols-12 sm:gap-6">
-      <p className="font-mono text-xs text-muted sm:col-span-2">
-        {String(index + 1).padStart(2, "0")}
-      </p>
+export function ProjectCard({ project, headingLevel = "h2" }: ProjectCardProps) {
+  const Heading = headingLevel;
+  const href = project.demoUrl ?? project.repoUrl;
 
-      <div className="sm:col-span-10">
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block rounded-2xl border border-line bg-surface p-5 transition-[translate,border-color] duration-200 hover:-translate-y-0.5 hover:border-ink/40 active:translate-y-0 active:border-ink/60 focus-visible:outline-offset-4 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6"
+    >
+      <div className="aspect-video overflow-hidden rounded-lg border border-line bg-surface">
         {project.image ? (
           <img
             src={project.image.src}
@@ -21,60 +24,25 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             width={project.image.width}
             height={project.image.height}
             loading="lazy"
-            className="mb-6 w-full border border-line"
+            className="h-full w-full object-cover"
           />
-        ) : null}
-
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h2 className="text-xl font-medium tracking-tight">{project.title}</h2>
-          <div className="flex gap-4 font-mono text-xs">
-            {project.demoUrl ? (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-accent underline decoration-line underline-offset-4 hover:decoration-accent"
-              >
-                demo
-              </a>
-            ) : null}
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-accent underline decoration-line underline-offset-4 hover:decoration-accent"
-            >
-              repo
-            </a>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="flex h-full items-center justify-center px-4 text-center font-mono text-sm text-muted"
+          >
+            {project.title}
           </div>
-        </div>
-
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-          {project.description}
-        </p>
-
-        {project.role ? (
-          <p className="mt-4 font-mono text-xs text-muted">Role: {project.role}</p>
-        ) : null}
-
-        {project.problem ? (
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            {project.problem}
-          </p>
-        ) : null}
-
-        {project.highlights && project.highlights.length > 0 ? (
-          <ul className="mt-4 space-y-2">
-            {project.highlights.map((highlight) => (
-              <li key={highlight} className="pl-4 -indent-4 text-sm text-muted">
-                - {highlight}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        <TagList tags={project.tags} className="mt-5" />
+        )}
       </div>
-    </article>
+
+      <Heading className="mt-5 text-xl font-semibold tracking-tight">
+        {project.title}
+      </Heading>
+
+      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+        {project.description}
+      </p>
+    </a>
   );
 }

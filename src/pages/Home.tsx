@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { PageMeta } from "@/components/PageMeta";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Section";
-import { TagList } from "@/components/ui/Tag";
+import { ProjectCard } from "@/components/ui/ProjectCard";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
+
+const HOME_PROJECT_COUNT = 2;
+const recentProjects = projects.slice(0, HOME_PROJECT_COUNT);
 
 function CvAction() {
   if (profile.cvUrl) {
@@ -15,6 +17,7 @@ function CvAction() {
     );
   }
 
+  // TODO(akbar): add CV URL; the disabled button and "Coming soon" label are the placeholder.
   return (
     <span className="inline-flex items-center gap-3">
       <Button variant="quiet" disabled aria-describedby="cv-note">
@@ -62,43 +65,36 @@ export function Home() {
         </div>
       </header>
 
-      <Section id="projects" title="Projects">
-        <ul>
-          {projects.map((project) => (
-            <li
-              key={project.slug}
-              className="border-b border-line py-6 first:pt-0 last:border-b-0 last:pb-0"
+      <section
+        id="projects"
+        aria-labelledby="projects-title"
+        className="border-t border-line"
+      >
+        <div className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2
+              id="projects-title"
+              className="rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                <h3 className="text-base font-medium">{project.title}</h3>
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-mono text-xs text-accent underline decoration-line underline-offset-4 hover:decoration-accent"
-                >
-                  repo
-                </a>
-              </div>
+              Recent projects
+            </h2>
 
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-                {project.description}
-              </p>
+            <Link
+              to="/projects"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm underline decoration-line underline-offset-4 hover:decoration-ink"
+            >
+              More projects
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
 
-              <TagList tags={project.tags} className="mt-3" />
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-8">
-          <Link
-            to="/projects"
-            className="text-sm underline decoration-line underline-offset-4 hover:decoration-ink"
-          >
-            All projects
-          </Link>
-        </p>
-      </Section>
+          <div className="mt-6 grid gap-4 md:grid-cols-2 md:gap-5">
+            {recentProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} headingLevel="h3" />
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

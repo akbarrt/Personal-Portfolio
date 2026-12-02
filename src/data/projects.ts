@@ -1,8 +1,7 @@
 import type { Project } from "@/types";
 
-// TODO(akbar): add image, demoUrl, role, problem, and highlights when they exist.
-// The card hides any field that is not set.
 export const projects: Project[] = [
+  // TODO(akbar): add screenshot
   {
     slug: "simorg",
     title: "SIMORG",
@@ -11,6 +10,7 @@ export const projects: Project[] = [
     tags: ["Java", "Swing", "OOP", "CSV"],
     repoUrl: "https://github.com/akbarrt/simorg-java-inventory",
   },
+  // TODO(akbar): add screenshot
   {
     slug: "silupa",
     title: "SiLupa",
@@ -19,6 +19,7 @@ export const projects: Project[] = [
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     repoUrl: "https://github.com/akbarrt/SiLupa-Frontend",
   },
+  // TODO(akbar): add screenshot
   {
     slug: "library-management-system",
     title: "Library Management System",

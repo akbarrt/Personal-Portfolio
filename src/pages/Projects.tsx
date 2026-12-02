@@ -15,9 +15,9 @@ export function Projects() {
       <PageIntro title="Projects" description="Coursework and small tools." />
 
       <div className="mx-auto w-full max-w-3xl px-5 pb-16 sm:px-8 sm:pb-24">
-        <div className="border-t border-line">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
+        <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+          {projects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       </div>

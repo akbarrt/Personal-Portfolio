@@ -36,6 +36,7 @@ export type Profile = {
   links: {
     github: string;
     linkedin: string;
+    instagram: string;
   };
   cvUrl: string | null;
   languages: Language[];
