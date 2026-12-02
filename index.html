@@ -1,206 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Undergraduate informatics student Portfolio"
-    />
-    <title>Akbarrt | Portfolio</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <meta name="theme-color" content="#f6efe0" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Akbarrt | Portfolio" />
-    <meta property="og:description" content="Junior developer & AI enthusiast portfolio — projects, blogs, and a cat that lives in your cursor." />
-    <meta property="og:url" content="https://akbarrt.github.io/Personal-Portfolio/" />
-    <meta property="og:image" content="https://akbarrt.github.io/Personal-Portfolio/image.png" />
-    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>Akbar Noviandi</title>
     <script>
       (function () {
         try {
-          var t = localStorage.getItem("theme");
-          if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-          document.documentElement.setAttribute("data-theme", t);
-        } catch (e) {}
+          var stored = localStorage.getItem("theme");
+          var dark = stored
+            ? stored === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (error) {
+          document.documentElement.classList.remove("dark");
+        }
       })();
     </script>
-    <link rel="stylesheet" href="style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet">
-    <script src="pet_cursor.js"></script>	
   </head>
-  <body onload="startPetCursor();">
-    <!-- Header -->
-    <header class="header">
-      <div class="container header-content">
-        <div class="logo">
-          <div class="logo-icon"><img src="image.png" alt="logo"></div>
-          <span>Akbarrt</span>
-        </div>
-        <nav class="nav"> 
-          <a href="index.html" class="nav-link active">Home</a>
-          <span class="nav-separator">/</span>
-          <a href="about.html" class="nav-link">About</a>
-          <span class="nav-separator">/</span>
-          <a href="blogs.html" class="nav-link">Blogs</a>
-          <span class="nav-separator">/</span>
-          <a href="projects.html" class="nav-link">Projects</a>
-          <span class="nav-separator">/</span>
-          <a href="spotify.html" class="nav-link">Spotify</a>
-        </nav>
-        <div class="sidebar-tools">
-          <button class="tool-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">🌙</button>
-          <button class="tool-btn" id="pet-toggle" type="button" aria-pressed="true" aria-label="Toggle paw print trail" title="Paw print trail">🐾</button>
-          <button class="tool-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle meow sound" title="Meow sound">🔊</button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-      <div class="container">
-        <h1 class="hero-title">junior Developer and AI enthusiast</h1>
-        <p class="hero-subtitle">Building useful software with clean code and real impact.</p>
-      </div>
-    </section>
-
-    <!-- Main Content -->
-    <main class="main-content">
-      <div class="container">
-        <div class="content-grid">
-          <!-- Projects Column -->
-          <section id="projects" class="column projects-column">
-            <h2 class="column-title">Projects</h2>
-
-            <!-- Mini terminal: the old `sudo rm -rf *` joke, but playable -->
-            <div class="terminal" id="terminal">
-              <div class="terminal-bar">
-                <span class="terminal-dot"></span>
-                <span class="terminal-dot"></span>
-                <span class="terminal-dot"></span>
-                <span class="terminal-title">akbarrt@portfolio: ~</span>
-              </div>
-              <div class="terminal-screen" id="terminal-screen" aria-live="polite">
-                <span class="terminal-line is-dim">Neko OS 1.0 — type "help" to begin 🐱</span>
-              </div>
-              <form class="terminal-input-row" id="terminal-form" autocomplete="off">
-                <span class="terminal-prompt">❯</span>
-                <input class="terminal-input" id="terminal-input" type="text" aria-label="Terminal input" spellcheck="false" />
-              </form>
-            </div>
-            <div class="terminal-chips">
-              <button class="terminal-chip" type="button" data-cmd="help">help</button>
-              <button class="terminal-chip" type="button" data-cmd="projects">projects</button>
-              <button class="terminal-chip" type="button" data-cmd="contact">contact</button>
-              <button class="terminal-chip" type="button" data-cmd="neofetch">neofetch</button>
-            </div>
-
-            <ul class="project-list">
-              <li><a class="project-item" href="https://github.com/akbarrt/simorg-java-inventory" target="_blank" rel="noopener">./SIMORG — inventory (Java)</a></li>
-              <li><a class="project-item" href="https://github.com/akbarrt/SiLupa-Frontend" target="_blank" rel="noopener">./SiLupa — harvest dashboard (React)</a></li>
-              <li><a class="project-item" href="projects.html">./see all projects →</a></li>
-            </ul>
-            <p class="hint">hint: try `sudo rm -rf *` in the terminal. I dare you.</p>
-          </section>
-
-          <!-- Work Experience Column -->
-          <section class="column experience-column">
-            <h2 class="column-title">Work Experience</h2>
-
-            <div class="experience-item">
-              <h3 class="experience-company">LinkedIn Learning</h3>
-              <p class="experience-desc">Active in learning new technologies and skills, check it out on my LinkedIn profile</p>
-              <a href="https://www.linkedin.com/in/akbarnoviandi/" target="_blank" class="link">Visit my Profile</a>
-            </div>
-
-            <div class="experience-item">
-              <h3 class="experience-company">OpenSource Work</h3>
-              <p class="experience-desc">
-                Building personal projects to learn and grow as a developer. Always exploring new technologies.
-              </p>
-              <a href="https://github.com/akbarrt" target="_blank" class="link">Visit my GitHub Profile</a>
-            </div>
-          </section>
-
-          <!-- Education Column -->
-          <section class="column education-column">
-            <h2 class="column-title">Education</h2>
-            <p class="education-text">
-              Currently an Undergraduate Informatics student at University of Muhammadiyah Malang. 
-              Passionate about software development and AI.
-            </p>
-            <p class="courses-label">Courses I took:</p>
-            <ul class="courses-list">
-              <li>- Object Oriented Programming</li>
-              <li>- Data Structures and Algorithms</li>
-              <li>- Web Engineering</li>
-              <li>- Network Engineering</li>
-              <!-- <li>- Artificial Intelligence</li> -->
-              <li>- Human Computer Interaction</li>
-              <li>- Computer Graphics</li>
-              <li>- Database Management Systems</li>
-              <li>- Distributed Database Systems</li>
-              <li>- Discrete Mathematics</li>
-            </ul>
-          </section>
-        </div>
-      </div>
-    </main>
-
-    <!-- Reviews Section -->
-    <!-- <section class="reviews">
-      <div class="container">
-        <h2 class="reviews-title">Reviews from my Teachers</h2>
-        <div class="reviews-grid">
-          <div class="review-card">
-            <p class="review-text">
-              John doe was a brilliant student; always stood out with his
-              assignments.
-            </p>
-            <div class="review-author">
-              <p class="author-name">Jane Doe</p>
-              <p class="author-title">Assistant Professor</p>
-            </div>
-          </div>
-          <div class="review-card">
-            <p class="review-text">
-              John doe was a brilliant student; always stood out with his
-              assignments.
-            </p>
-            <div class="review-author">
-              <p class="author-name">Jane Doe</p>
-              <p class="author-title">Assistant Professor</p>
-            </div>
-          </div>
-          <div class="review-card">
-            <p class="review-text">
-              John doe was a brilliant student; always stood out with his
-              assignments.
-            </p>
-            <div class="review-author">
-              <p class="author-name">Jane Doe</p>
-              <p class="author-title">Assistant Professor</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section> -->
-
-    <!-- Footer -->
-    <footer id="contact" class="footer">
-      <div class="container">
-        <p class="copyright">© made with ❤️ by Akbarrt</p>
-      </div>
-    </footer>
-
-    <script src="script.js"></script>
-    <script src="theme.js"></script>
-    <script src="player.js"></script>
-    <script src="anim.js"></script>
-    <script src="terminal.js"></script>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

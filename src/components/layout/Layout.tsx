@@ -1,0 +1,42 @@
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { MusicPlayer } from "@/components/MusicPlayer";
+
+export function Layout() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
+    }
+
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-4 focus:py-2 focus:text-sm"
+      >
+        Skip to content
+      </a>
+
+      <Navbar />
+
+      <MusicPlayer />
+
+      <main id="main" key={pathname} className="flex-1 motion-safe:animate-page-in">
+        <Outlet />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
