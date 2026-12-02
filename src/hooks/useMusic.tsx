@@ -50,6 +50,13 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    (window as Window & { __petDance?: boolean }).__petDance = playing;
+    return () => {
+      (window as Window & { __petDance?: boolean }).__petDance = false;
+    };
+  }, [playing]);
+
   const play = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;

@@ -119,4 +119,28 @@
     background: var(--color-terminal-border);
     border-radius: 6px;
   }
+
+  .paw-print {
+    --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='16.5' rx='5.2' ry='4.4'/%3E%3Ccircle cx='5.3' cy='10.5' r='2.5'/%3E%3Ccircle cx='9.8' cy='6.6' r='2.6'/%3E%3Ccircle cx='14.6' cy='6.6' r='2.6'/%3E%3Ccircle cx='18.9' cy='10.8' r='2.5'/%3E%3C/svg%3E");
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    z-index: 9990;
+    background-color: var(--color-muted);
+    -webkit-mask: var(--paw) no-repeat center / contain;
+    mask: var(--paw) no-repeat center / contain;
+    opacity: 0;
+    animation: pawFade 1.6s ease-out forwards;
+  }
+}
+
+@keyframes pawFade {
+  15% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
 }

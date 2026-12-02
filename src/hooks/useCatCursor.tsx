@@ -15,20 +15,20 @@ type CatCursorContextValue = {
   setEnabled: (enabled: boolean) => void;
 };
 
-const STORAGE_KEY = "cat-cursor";
+const STORAGE_KEY = "cat-cursor-enabled";
 const CatCursorContext = createContext<CatCursorContextValue | null>(null);
 
 function readStoredEnabled(): boolean {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === "1";
+    return window.localStorage.getItem(STORAGE_KEY) !== "0";
   } catch {
-    return false;
+    return true;
   }
 }
 
 export function CatCursorProvider({ children }: { children: ReactNode }) {
   const [enabled, setEnabledState] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
+    if (typeof window === "undefined") return true;
     return readStoredEnabled();
   });
 

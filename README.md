@@ -33,6 +33,10 @@ There is no test suite.
 
 Set `profile.cvUrl` to a file path or URL to enable the CV button. While it is `null`, the button is disabled and labeled "Coming soon".
 
+## Cat cursor
+
+The cursor animation is implemented by `src/components/CatCursor.tsx` and uses the PNG frames in `public/pet_cursor/`. It starts enabled on desktop and can be toggled with the cat button in the navbar. The preference is saved locally in the browser; `public/pet_cursor.js` is not needed because the React component owns the behavior.
+
 ## Supabase
 
 1. Create a Supabase project.
