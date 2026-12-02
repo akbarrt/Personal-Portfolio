@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { profile } from "@/data/profile";
+import { useCatCursor } from "@/hooks/useCatCursor";
 import { usePosts } from "@/hooks/usePosts";
 import { useTheme, type Theme } from "@/hooks/useTheme";
 import { cn } from "@/lib/cn";
+import { meow } from "@/lib/meow";
 
 function navLinkClass(isActive: boolean) {
   return cn(
@@ -17,6 +19,7 @@ function navLinkClass(isActive: boolean) {
 export function Navbar() {
   const { posts } = usePosts();
   const { theme, toggleTheme } = useTheme();
+  const { enabled: catEnabled, toggle: toggleCat } = useCatCursor();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -48,7 +51,11 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-canvas">
       <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 sm:px-8">
-        <Link to="/" className="text-sm font-semibold tracking-tight sm:text-base">
+        <Link
+          to="/"
+          onClick={meow}
+          className="text-sm font-semibold tracking-tight sm:text-base"
+        >
           {profile.name}
         </Link>
 
@@ -66,6 +73,19 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleCat}
+            aria-label={catEnabled ? "Disable cat cursor" : "Enable cat cursor"}
+            aria-pressed={catEnabled}
+            title={catEnabled ? "Disable cat cursor" : "Enable cat cursor"}
+            className={cn(
+              "flex size-11 items-center justify-center rounded-sm border border-line text-muted transition-colors hover:border-ink hover:text-ink [@media(hover:none),(pointer:coarse)]:hidden",
+              catEnabled && "border-ink text-ink",
+            )}
+          >
+            <CatIcon />
+          </button>
           <button
             type="button"
             onClick={toggleTheme}
@@ -112,6 +132,27 @@ export function Navbar() {
         </ul>
       </nav>
     </header>
+  );
+}
+
+function CatIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 6l2-2 3 3h6l3-3 2 2-1 4h1v2H3V10h1l-1-4Z" />
+      <path d="M7 12v4a5 5 0 0 0 10 0v-4" />
+      <circle cx="9.5" cy="13.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="14.5" cy="13.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
   );
 }
 

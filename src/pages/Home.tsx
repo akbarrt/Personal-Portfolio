@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { PageMeta } from "@/components/PageMeta";
+import { Terminal } from "@/components/Terminal";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { profile } from "@/data/profile";
@@ -92,6 +93,10 @@ export function Home() {
             {recentProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} headingLevel="h3" />
             ))}
+          </div>
+
+          <div className="mt-4 md:mt-5">
+            <Terminal />
           </div>
         </div>
       </section>

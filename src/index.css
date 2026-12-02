@@ -18,6 +18,19 @@
   --color-accent: #a8322a;
   --color-accent-ink: #fffdf9;
 
+  --color-terminal: #191713;
+  --color-terminal-bar: #2f2a24;
+  --color-terminal-border: #3a362d;
+  --color-terminal-text: #e8e2d0;
+  --color-terminal-muted: #8b8474;
+  --color-terminal-soft: #b0a89a;
+  --color-terminal-ok: #7ee787;
+  --color-terminal-out: #ff8f8f;
+  --color-terminal-link: #7aa2ff;
+  --color-terminal-accent: #ffd93d;
+  --color-terminal-dot-red: #ff6b6b;
+  --color-terminal-dot-green: #2f9e5e;
+
   --spacing: 0.25rem;
 
   --animate-page-in: page-in 160ms ease-out both;
@@ -89,5 +102,21 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+@layer components {
+  .terminal-screen {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-terminal-border) transparent;
+  }
+
+  .terminal-screen::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .terminal-screen::-webkit-scrollbar-thumb {
+    background: var(--color-terminal-border);
+    border-radius: 6px;
   }
 }
