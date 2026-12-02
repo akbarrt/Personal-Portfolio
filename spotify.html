@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Spotify - What I'm listening to" />
     <title>Spotify | Akbarrt</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta name="theme-color" content="#f6efe0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Spotify | Akbarrt" />
+    <meta property="og:description" content="What I'm currently listening to — playlists and vibe check." />
+    <meta property="og:url" content="https://akbarrt.github.io/Personal-Portfolio/spotify.html" />
+    <meta property="og:image" content="https://akbarrt.github.io/Personal-Portfolio/image.png" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="style.css" />
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet">
@@ -30,6 +47,11 @@
           <span class="nav-separator">/</span>
           <a href="spotify.html" class="nav-link active">Spotify</a>
         </nav>
+        <div class="sidebar-tools">
+          <button class="tool-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">🌙</button>
+          <button class="tool-btn" id="pet-toggle" type="button" aria-pressed="true" aria-label="Toggle paw print trail" title="Paw print trail">🐾</button>
+          <button class="tool-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle meow sound" title="Meow sound">🔊</button>
+        </div>
       </div>
     </header>
 
@@ -50,10 +72,9 @@
           <div class="now-playing-widget">
 
             <!-- Spotify Embed Widget -->
-              <img src="https://spotify-github-profile.kittinanx.com/api/view?uid=31w7m7qttlhmkznoiafs44sfdgzi&cover_image=true&theme=spotify-embed&show_offline=true&background_color=121212&interchange=false&profanity=false&hide_remaster=false&bar_color=53b14f&bar_color_cover=true&mode=dark"
+              <img src="https://spotify-github-profile.kittinanx.com/api/view?uid=31w7m7qttlhmkznoiafs44sfdgzi&cover_image=true&theme=spotify-embed&show_offline=false&background_color=121212&interchange=false&profanity=false&hide_remaster=false&bar_color=53b14f&bar_color_cover=false&mode=dark"
                    alt="Now Playing on Spotify" 
                    style="border-radius: 12px; max-width: 100%;">
-            </a>
           </div>
         </div>
 
@@ -77,12 +98,16 @@
       </div>
     </main>
 
-    <!-- <footer class="footer">
+    <!-- Footer -->
+    <footer class="footer">
       <div class="container">
-        <p class="copyright">made with by Akbarrt</p>
+        <p class="copyright">© made with ❤️ by Akbarrt</p>
       </div>
-    </footer> -->
+    </footer>
 
     <script src="script.js"></script>
+    <script src="theme.js"></script>
+    <script src="player.js"></script>
+    <script src="anim.js"></script>
   </body>
 </html>

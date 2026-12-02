@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Projects by Akbarrt" />
     <title>Projects | Akbarrt</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta name="theme-color" content="#f6efe0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Projects | Akbarrt" />
+    <meta property="og:description" content="Things I've built — SIMORG, SiLupa, Library Management System, and more." />
+    <meta property="og:url" content="https://akbarrt.github.io/Personal-Portfolio/projects.html" />
+    <meta property="og:image" content="https://akbarrt.github.io/Personal-Portfolio/image.png" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
@@ -36,6 +53,11 @@
           <span class="nav-separator">/</span>
           <a href="spotify.html" class="nav-link">Spotify</a>
         </nav>
+        <div class="sidebar-tools">
+          <button class="tool-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">🌙</button>
+          <button class="tool-btn" id="pet-toggle" type="button" aria-pressed="true" aria-label="Toggle paw print trail" title="Paw print trail">🐾</button>
+          <button class="tool-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle meow sound" title="Meow sound">🔊</button>
+        </div>
       </div>
     </header>
 
@@ -52,6 +74,7 @@
         <div class="projects-grid">
           <!-- Project Card 1 - SIMORG -->
           <div class="project-card">
+            <img class="project-thumb" src="https://opengraph.githubassets.com/portfolio/akbarrt/simorg-java-inventory" alt="GitHub preview of the SIMORG repository" loading="lazy" />
             <h3 class="project-title">SIMORG - Inventory Management</h3>
             <p class="project-description">
               Smart Inventory Management System for Organizations with CRUD operations, dashboard statistics, and CSV data persistence. Built with Java Swing GUI.
@@ -67,6 +90,7 @@
 
           <!-- Project Card 2 - SiLupa -->
           <div class="project-card">
+            <img class="project-thumb" src="https://opengraph.githubassets.com/portfolio/akbarrt/SiLupa-Frontend" alt="GitHub preview of the SiLupa repository" loading="lazy" />
             <h3 class="project-title">SiLupa - Harvest Dashboard</h3>
             <p class="project-description">
               Interactive React dashboard for managing agricultural harvests, stock inventory, storage capacity, and distribution flows with real-time analytics.
@@ -82,6 +106,7 @@
 
           <!-- Project Card 3 - Library System -->
           <div class="project-card">
+            <img class="project-thumb" src="https://opengraph.githubassets.com/portfolio/akbarrt/LibrarySystem" alt="GitHub preview of the Library System repository" loading="lazy" />
             <h3 class="project-title">Library Management System</h3>
             <p class="project-description">
               Team project for library management with features including book cataloging, borrowing & return system, and availability tracking.
@@ -98,12 +123,15 @@
     </main>
 
     <!-- Footer -->
-    <!-- <footer class="footer">
+    <footer class="footer">
       <div class="container">
         <p class="copyright">© made with ❤️ by Akbarrt</p>
       </div>
-    </footer> -->
+    </footer>
 
     <script src="script.js"></script>
+    <script src="theme.js"></script>
+    <script src="player.js"></script>
+    <script src="anim.js"></script>
   </body>
 </html>

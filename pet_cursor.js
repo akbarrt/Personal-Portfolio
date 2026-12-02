@@ -72,6 +72,105 @@ var arr_petCursorCurrentState = arr_petCursor_idle;//current movement array (set
 var arr_petCursorInteract = arr_petCursor_scratch_down;//current interaction array (sets current interact with an element on the page animation)
 //
 
+//---------- extras: paw trail, meow, dance, toggles ----------
+var PET_SETTINGS = { trail: true, sound: true };
+try {
+	if (localStorage.getItem("pet-trail") !== null) PET_SETTINGS.trail = localStorage.getItem("pet-trail") === "1";
+	if (localStorage.getItem("pet-sound") !== null) PET_SETTINGS.sound = localStorage.getItem("pet-sound") === "1";
+} catch (e) {}
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+	PET_SETTINGS.trail = false;
+}
+var PET_reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+//--- paw print trail ---
+var num_pawLastX = -9999, num_pawLastY = -9999, num_pawSide = 0;
+function petTrail_onMove(event){
+	if (!PET_SETTINGS.trail || PET_reducedMotion.matches) return;
+	var x = event.clientX, y = event.clientY;
+	if (typeof x === "undefined") return;
+	var dx = x - num_pawLastX, dy = y - num_pawLastY;
+	if (dx * dx + dy * dy < 900) return; //~30px between paws
+	var angle = Math.atan2(dy, dx);
+	num_pawSide = 1 - num_pawSide;
+	var side = num_pawSide ? 9 : -9; //alternate left/right paw
+	var paw = document.createElement("span");
+	paw.className = "paw-print";
+	paw.style.left = (x + Math.cos(angle + Math.PI / 2) * side - 7.5) + "px";
+	paw.style.top = (y + Math.sin(angle + Math.PI / 2) * side - 7.5) + "px";
+	paw.style.rotate = (angle * 180 / Math.PI + 90) + "deg"; //toes point where the cat walks
+	document.body.appendChild(paw);
+	setTimeout(function () { if (paw.parentNode) paw.parentNode.removeChild(paw); }, 1700);
+	num_pawLastX = x; num_pawLastY = y;
+}
+
+//--- meow, synthesized with Web Audio (no audio files needed) ---
+var AUD_ctx = null;
+function petSound_meow(){
+	if (!PET_SETTINGS.sound) return;
+	try {
+		AUD_ctx = AUD_ctx || new (window.AudioContext || window.webkitAudioContext)();
+		if (AUD_ctx.state === "suspended") AUD_ctx.resume();
+		var t0 = AUD_ctx.currentTime;
+		var osc = AUD_ctx.createOscillator();
+		var gain = AUD_ctx.createGain();
+		var filt = AUD_ctx.createBiquadFilter();
+		var lfo = AUD_ctx.createOscillator();
+		var lfoGain = AUD_ctx.createGain();
+		osc.type = "sawtooth";
+		osc.frequency.setValueAtTime(430, t0);
+		osc.frequency.exponentialRampToValueAtTime(720, t0 + 0.12);
+		osc.frequency.exponentialRampToValueAtTime(500, t0 + 0.32);
+		osc.frequency.exponentialRampToValueAtTime(330, t0 + 0.58);
+		filt.type = "lowpass";
+		filt.frequency.value = 1500;
+		filt.Q.value = 2;
+		lfo.frequency.value = 6;
+		lfoGain.gain.value = 20;
+		lfo.connect(lfoGain);
+		lfoGain.connect(osc.frequency);
+		gain.gain.setValueAtTime(0.0001, t0);
+		gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.06);
+		gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.62);
+		osc.connect(filt);
+		filt.connect(gain);
+		gain.connect(AUD_ctx.destination);
+		osc.start(t0); lfo.start(t0);
+		osc.stop(t0 + 0.65); lfo.stop(t0 + 0.65);
+	} catch (e) {}
+}
+window.__meow = petSound_meow;
+
+//--- toggles in the sidebar ---
+function petTools_sync(){
+	var tb = document.getElementById("pet-toggle");
+	var sb = document.getElementById("sound-toggle");
+	if (tb) tb.setAttribute("aria-pressed", PET_SETTINGS.trail ? "true" : "false");
+	if (sb) {
+		sb.setAttribute("aria-pressed", PET_SETTINGS.sound ? "true" : "false");
+		sb.textContent = PET_SETTINGS.sound ? "\uD83D\uDD0A" : "\uD83D\uDD07";
+	}
+}
+function petTools_init(){
+	petTools_sync();
+	var tb = document.getElementById("pet-toggle");
+	var sb = document.getElementById("sound-toggle");
+	if (tb) tb.addEventListener("click", function () {
+		PET_SETTINGS.trail = !PET_SETTINGS.trail;
+		try { localStorage.setItem("pet-trail", PET_SETTINGS.trail ? "1" : "0"); } catch (e) {}
+		petTools_sync();
+	});
+	if (sb) sb.addEventListener("click", function () {
+		PET_SETTINGS.sound = !PET_SETTINGS.sound;
+		try { localStorage.setItem("pet-sound", PET_SETTINGS.sound ? "1" : "0"); } catch (e) {}
+		petTools_sync();
+		if (PET_SETTINGS.sound) petSound_meow(); //preview
+	});
+	//psst: clicking the logo makes the cat meow
+	var logo = document.querySelector(".logo");
+	if (logo) logo.addEventListener("click", function () { petSound_meow(); });
+}
+
 function petCursor_getDirection(numX, numY){
 	//
 	//set diagonals first (based on previous direction)
@@ -171,6 +270,17 @@ function petCursor_animateCursor(){
 		arr_petCursorCurrentState = arr_petCursor_sleeping;
 	}
 
+	//dance mode (player.js sets window.__petDance while music plays):
+	//instead of grooming/falling asleep, the cat bops to the beat
+	if(window.__petDance && num_petCursor_stateCnt >= 5){
+		window.__petDanceTick = ((window.__petDanceTick || 0) + 1) % 4;
+		if(window.__petDanceTick < 2){
+			arr_petCursorCurrentState = arr_petCursor_up;
+		}else{
+			arr_petCursorCurrentState = arr_petCursor_down;
+		}
+	}
+
 	//set to current animation for overall document...
 	document.body.style.cursor = 'url(' + str_petCursor_directory + arr_petCursorCurrentState[num_petCursor_currFrame] + '), auto';
 	
@@ -210,9 +320,16 @@ function startPetCursor(){
 	//console.log("starting cursor...");
 	//control movement and clicks
 	document.addEventListener('mousemove', petCursor_mouseMove);
+	document.addEventListener('mousemove', petTrail_onMove);
 	document.addEventListener('mousedown', petCursor_mouseDown);
 	//interval controlling the "playhead"
 	int_petCursorAnimation = setInterval(petCursor_animateCursor, 100); //change milliseconds to control animation speed (lower = faster, higher = slower)
+	//sidebar toggles + logo meow
+	if (document.readyState === "loading") {
+		document.addEventListener('DOMContentLoaded', petTools_init);
+	} else {
+		petTools_init();
+	}
 	//
 }
 
