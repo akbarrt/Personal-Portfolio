@@ -1,5 +1,4 @@
 import { PageMeta } from "@/components/PageMeta";
-import { Terminal } from "@/components/Terminal";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { projects } from "@/data/projects";
@@ -20,10 +19,6 @@ export function Projects() {
           {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
-        </div>
-
-        <div className="mt-4 md:mt-5">
-          <Terminal />
         </div>
       </div>
     </>
